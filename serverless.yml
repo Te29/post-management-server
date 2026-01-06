@@ -1,0 +1,38 @@
+service: readit-lambda
+
+useDotenv: true
+
+plugins:
+  - serverless-offline
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  region: ap-southeast-2
+  stage: ${opt:stage, 'development'}
+
+  deploymentBucket:
+    blockPublicAccess: true
+
+  httpApi:
+    disableDefaultEndpoint: false
+    metrics: false
+    cors: true
+
+  environment:
+    DB_CONNECTION_STRING: ${env:DB_CONNECTION_STRING}
+    JWT_KEY: ${env:JWT_KEY}
+
+functions:
+  app:
+    handler: src/serverless.handler
+    timeout: 10
+    memorySize: 512
+    logRetentionInDays: 7
+    events:
+      - httpApi:
+          path: /{proxy+}
+          method: '*'
+
+package:
+  excludeDevDependencies: true

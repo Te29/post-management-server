@@ -1,0 +1,45 @@
+{
+  "name": "lesson-6-mongoose",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "debug": "node --inspect src/index.js",
+    "test": "cross-env NODE_ENV=test jest",
+    "test:coverage": "jest --coverage",
+    "serverless:dev": "serverless offline --stage development",
+    "serverless:deploy": "serverless deploy --stage production",
+    "serverless:log": "serverless logs -f app --stage production",
+    "serverless:remove": "serverless remove --stage production"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.0.2",
+    "morgan": "^1.10.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.19.0",
+    "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "@shelf/jest-mongodb": "^6.0.2",
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.11",
+    "serverless": "^4.29.4",
+    "serverless-offline": "^14.4.0",
+    "supertest": "^7.1.4"
+  }
+}
